@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>经典军棋 · 陆战棋 (人机 & 联机)</title>
+  <link rel="stylesheet" href="style.css?v=1" />
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
+</head>
+<body>
+  <div id="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="bar-left">
+        <a href="../../index.html" class="nav-btn">← 大厅</a>
+        <span class="game-title">🎖️ 经典军棋</span>
+        <span id="mode-pill" class="pill">准备中</span>
+      </div>
+      <div class="bar-center">
+        <span id="turn-banner" class="turn-banner">请选择对战模式</span>
+      </div>
+      <div class="bar-right">
+        <button id="btn-mute" class="icon-btn" title="音效开关">🔊</button>
+        <button id="btn-fs" class="icon-btn" title="全屏切换 (F)">⛶</button>
+        <button id="btn-menu" class="nav-btn">菜单</button>
+      </div>
+    </header>
+
+    <!-- Main Play Area -->
+    <main class="play-area">
+      <div class="board-wrap">
+        <canvas id="board-canvas"></canvas>
+      </div>
+
+      <!-- Side / Bottom Control Panel -->
+      <aside class="side-panel">
+        <!-- Setup Controls (visible during formation phase) -->
+        <div id="setup-panel" class="panel-card hidden">
+          <h3>一键布局（点击己方两子可对调）</h3>
+          <div class="preset-grid">
+            <button class="preset-btn" data-preset="defense">🛡️ 稳健防守</button>
+            <button class="preset-btn" data-preset="blitz">⚡ 闪电突击</button>
+            <button class="preset-btn" data-preset="flank">🏹 双翼包抄</button>
+            <button class="preset-btn" data-preset="random">🎲 随机阵型</button>
+          </div>
+          <button id="btn-ready" class="primary-btn">⚔️ 一键开战</button>
+          <p id="setup-hint" class="hint-text">军旗须在大本营，地雷在后两排，炸弹不在第一排。</p>
+        </div>
+
+        <!-- Battle Info Panel -->
+        <div id="battle-panel" class="panel-card hidden">
+          <div class="score-line">
+            <span class="red-tag">红方剩余：<strong id="red-count">25</strong></span>
+            <span class="blue-tag">蓝方剩余：<strong id="blue-count">25</strong></span>
+          </div>
+          <div id="battle-log" class="battle-log"></div>
+          <div class="battle-actions">
+            <button id="btn-resign" class="secondary-btn">🏳️ 认输</button>
+            <button id="btn-new" class="secondary-btn">🔄 重开</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Start / Mode Selection Overlay -->
+    <section id="menu-overlay" class="overlay">
+      <div class="modal-card">
+        <span class="badge">GAME #03 · LUZHANQI</span>
+        <h1>🎖️ 经典军棋（陆战棋）</h1>
+        <p class="sub">标准 25 子编制 · 铁路/行营/大本营 · 一键布局开战</p>
+
+        <div class="fog-toggle">
+          <label><input type="radio" name="vis" value="dark" checked /> 🕶️ 暗棋模式（经典刺激）</label>
+          <label><input type="radio" name="vis" value="open" /> 👁️ 明棋模式（双方可见）</label>
+        </div>
+
+        <div class="mode-cards">
+          <button id="btn-start-ai" class="mode-btn ai">
+            <span class="m-icon">🤖</span>
+            <strong>人机对战</strong>
+            <span>单人随时开局 · 智能 AI 对手</span>
+          </button>
+
+          <button id="btn-open-online" class="mode-btn online">
+            <span class="m-icon">🌐</span>
+            <strong>网络双人对战</strong>
+            <span>4位房号 / 邀请链接 · 手机电脑跨端联机</span>
+          </button>
+        </div>
+
+        <!-- Online Lobby Box -->
+        <div id="online-box" class="online-box hidden">
+          <div class="online-row">
+            <button id="btn-create-room" class="primary-btn">创建联机房间</button>
+          </div>
+          <div id="room-created" class="room-info hidden">
+            <p>房间号：<strong id="room-code-display">----</strong></p>
+            <div class="room-btns">
+              <button id="btn-copy-link" class="secondary-btn">📋 复制邀请链接</button>
+            </div>
+            <p id="online-status" class="hint-text">等待对手加入...</p>
+          </div>
+          <div class="join-row">
+            <input id="input-room-code" type="text" maxlength="6" placeholder="输入4位房间号" />
+            <button id="btn-join-room" class="secondary-btn">加入房间</button>
+          </div>
+          <p id="join-status" class="hint-text"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Over Overlay -->
+    <section id="over-overlay" class="overlay hidden">
+      <div class="modal-card small">
+        <span id="over-badge" class="badge">战局结束</span>
+        <h2 id="over-title">红方胜利！</h2>
+        <p id="over-reason" class="sub">成功扛下敌方军旗！</p>
+        <div class="over-actions">
+          <button id="btn-rematch" class="primary-btn">再来一局</button>
+          <button id="btn-over-menu" class="secondary-btn">返回菜单</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="audio.js?v=1"></script>
+  <script src="game.js?v=1"></script>
+</body>
+</html>
