@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>每日小游戏大厅 · Mini Game Hall</title>
+  <link rel="stylesheet" href="style.css?v=1" />
+</head>
+<body>
+  <div class="hall-bg"></div>
+
+  <div class="hall-container">
+    <header class="hall-header">
+      <div class="brand">
+        <span class="brand-badge">ARCADE HUB</span>
+        <h1>🎮 每日小游戏大厅</h1>
+        <p class="brand-sub">手机 & 电脑打开即玩 · 持续每日上新</p>
+      </div>
+      <div class="header-stats">
+        <div class="pill-stat">
+          <span class="pill-label">已收录游戏</span>
+          <strong id="game-count">0</strong>
+        </div>
+        <button id="btn-hall-fs" class="fs-btn" title="全屏浏览">⛶ 全屏</button>
+      </div>
+    </header>
+
+    <nav class="filter-bar" id="filter-bar" aria-label="游戏分类">
+      <button class="filter-chip active" data-cat="全部">全部</button>
+      <button class="filter-chip" data-cat="动作">动作</button>
+      <button class="filter-chip" data-cat="休闲">休闲</button>
+    </nav>
+
+    <main id="game-grid" class="game-grid" aria-live="polite"></main>
+
+    <footer class="hall-footer">
+      <span>💡 提示：收藏本页面链接，以后新增的小游戏都会直接出现在这里</span>
+    </footer>
+  </div>
+
+  <script src="hall.js?v=1"></script>
+</body>
+</html>
