@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>经典 21 点 · Blackjack (1-4人 & AI)</title>
+  <link rel="stylesheet" href="style.css?v=1" />
+</head>
+<body>
+  <div id="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="bar-left">
+        <a href="../../index.html" class="nav-btn">← 大厅</a>
+        <span class="game-title">🃏 经典 21 点</span>
+        <span id="round-pill" class="pill">第 1 局</span>
+      </div>
+      <div class="bar-center">
+        <span id="status-banner" class="status-banner">准备发牌</span>
+      </div>
+      <div class="bar-right">
+        <button id="btn-mute" class="icon-btn" title="音效开关">🔊</button>
+        <button id="btn-fs" class="icon-btn" title="全屏切换">⛶</button>
+        <button id="btn-menu" class="nav-btn">设置座位</button>
+      </div>
+    </header>
+
+    <!-- Casino Table -->
+    <main class="table-area">
+      <!-- Dealer Zone -->
+      <section class="dealer-zone">
+        <div class="zone-header">
+          <span>🎩 庄家（Dealer）</span>
+          <strong id="dealer-pts" class="pts-pill">0 点</strong>
+        </div>
+        <div id="dealer-cards" class="cards-row"></div>
+      </section>
+
+      <!-- 1~4 Players Grid -->
+      <section id="seats-grid" class="seats-grid"></section>
+
+      <!-- Action Bar -->
+      <section class="action-bar">
+        <!-- Betting Controls -->
+        <div id="bet-controls" class="ctrl-group hidden">
+          <span id="bet-who" class="who-tag">玩家1 下注：</span>
+          <button class="chip-btn" data-bet="25">$25</button>
+          <button class="chip-btn" data-bet="50">$50</button>
+          <button class="chip-btn" data-bet="100">$100</button>
+          <button class="chip-btn" data-bet="250">$250</button>
+          <button id="btn-allin" class="chip-btn allin">全押</button>
+        </div>
+
+        <!-- Playing Controls -->
+        <div id="play-controls" class="ctrl-group hidden">
+          <span id="play-who" class="who-tag">玩家1 操作：</span>
+          <button id="btn-hit" class="act-btn hit">🃏 要牌 (Hit)</button>
+          <button id="btn-stand" class="act-btn stand">✋ 停牌 (Stand)</button>
+          <button id="btn-double" class="act-btn dbl">⚡ 双倍 (Double)</button>
+        </div>
+
+        <!-- Next Round -->
+        <div id="next-controls" class="ctrl-group hidden">
+          <button id="btn-next-round" class="act-btn hit">🔄 开始下一局</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Setup Overlay -->
+    <section id="menu-overlay" class="overlay">
+      <div class="modal-card">
+        <span class="badge">GAME #08 · CLASSIC BLACKJACK 21</span>
+        <h1>🃏 经典 21 点</h1>
+        <p class="sub">1~4 人同桌对战庄家 · 支持单人与 AI 电脑同桌自动玩 · 黑杰克 1.5 倍赔付！</p>
+
+        <div class="seat-config">
+          <div class="seat-row" data-seat="0">
+            <span class="seat-num">1号位</span>
+            <select class="seat-select">
+              <option value="human" selected>👤 真人</option>
+              <option value="ai">🤖 AI 电脑</option>
+            </select>
+          </div>
+          <div class="seat-row" data-seat="1">
+            <span class="seat-num">2号位</span>
+            <select class="seat-select">
+              <option value="ai" selected>🤖 AI 电脑</option>
+              <option value="human">👤 真人</option>
+              <option value="off">⛔ 空位</option>
+            </select>
+          </div>
+          <div class="seat-row" data-seat="2">
+            <span class="seat-num">3号位</span>
+            <select class="seat-select">
+              <option value="ai" selected>🤖 AI 电脑</option>
+              <option value="human">👤 真人</option>
+              <option value="off">⛔ 空位</option>
+            </select>
+          </div>
+          <div class="seat-row" data-seat="3">
+            <span class="seat-num">4号位</span>
+            <select class="seat-select">
+              <option value="off" selected>⛔ 空位</option>
+              <option value="ai">🤖 AI 电脑</option>
+              <option value="human">👤 真人</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="btn-start" class="primary-btn">🃏 入座发牌</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="audio.js?v=1"></script>
+  <script src="game.js?v=1"></script>
+</body>
+</html>
