@@ -420,6 +420,12 @@
     const prevBest = getBest();
     const isRecord = finalScore > prevBest && finalScore > 0;
     if (isRecord) setBest(finalScore);
+    window.GameHallScores?.record({
+      gameId: "one-finger-jump",
+      gameTitle: "⚡ 一指跳跃",
+      score: finalScore,
+      detail: `距离 ${Math.floor(state.distance)}m · 星芒 ${state.stars}`,
+    });
     const best = Math.max(prevBest, finalScore);
 
     overBadgeEl.textContent = isRecord ? "🏆 新纪录！" : "挑战结束";
