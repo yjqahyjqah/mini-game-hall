@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>一指跳跃 · Neon One-Finger Jump</title>
+  <link rel="stylesheet" href="style.css?v=1" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- HUD -->
+    <header id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="score-row">
+          <span class="score-label">得分</span>
+          <strong id="score-val">0</strong>
+        </div>
+        <div class="meta-row">
+          <span>最高 <strong id="best-val">0</strong></span>
+          <span>⭐ <strong id="stars-val">0</strong></span>
+          <span id="speed-val">1.0x</span>
+        </div>
+        <div class="fever-wrap" title="收集星芒充满即可触发无敌冲刺">
+          <div id="fever-fill" class="fever-fill"></div>
+          <span id="fever-text" class="fever-text">FEVER 0%</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button id="btn-fs" class="icon-btn" title="全屏切换 (F)">⛶</button>
+        <button id="btn-mute" class="icon-btn" title="音效开关 (M)">🔊</button>
+        <button id="btn-pause" class="icon-btn" title="暂停 (P)">⏸</button>
+        <a href="../../index.html" class="icon-btn link-btn" title="返回游戏大厅">🎮</a>
+      </div>
+    </header>
+
+    <!-- Start Menu Overlay -->
+    <section id="menu-overlay" class="overlay">
+      <a href="../../index.html" class="corner-btn left-btn">← 游戏大厅</a>
+      <button id="btn-menu-fs" class="corner-btn right-btn">⛶ 全屏模式</button>
+
+      <div class="neon-card">
+        <span class="badge">GAME #02 · ONE-FINGER</span>
+        <h1>⚡ 一指跳跃</h1>
+        <p class="sub">单指轻点跳跃 · 空中再点二段跳 · 长按跳得更高！</p>
+
+        <div class="feature-row">
+          <div class="feat-item">
+            <span class="feat-icon">👆</span>
+            <strong>单指操作</strong>
+            <span>点屏 / 空格即跳</span>
+          </div>
+          <div class="feat-item">
+            <span class="feat-icon">🌀</span>
+            <strong>空中二段跳</strong>
+            <span>轻松跨越宽沟壑</span>
+          </div>
+          <div class="feat-item">
+            <span class="feat-icon">🔥</span>
+            <strong>星芒冲刺</strong>
+            <span>集满触发无敌加速</span>
+          </div>
+        </div>
+
+        <div class="best-pill">🏆 历史最高分：<span id="menu-best">0</span></div>
+
+        <button id="btn-start" class="primary-btn">点击屏幕或按空格开始</button>
+      </div>
+    </section>
+
+    <!-- Pause Overlay -->
+    <section id="pause-overlay" class="overlay hidden">
+      <div class="neon-card small">
+        <h2>已暂停</h2>
+        <p class="sub">休息一下，随时继续跃迁</p>
+        <div class="btn-stack">
+          <button id="btn-resume" class="primary-btn">继续游戏</button>
+          <button id="btn-pause-restart" class="secondary-btn">重新开始</button>
+          <a href="../../index.html" class="ghost-btn">返回游戏大厅</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Over Overlay -->
+    <section id="gameover-overlay" class="overlay hidden">
+      <div class="neon-card small">
+        <span id="over-badge" class="badge danger">挑战结束</span>
+        <h2 id="over-title">坠入霓虹深渊</h2>
+        <p id="over-reason" class="sub">再来一局刷新纪录！</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span>本局得分</span>
+            <strong id="over-score" class="accent">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>历史最高</span>
+            <strong id="over-best">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>收集星芒</span>
+            <strong id="over-stars">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>奔跑距离</span>
+            <strong id="over-dist">0m</strong>
+          </div>
+        </div>
+
+        <div class="btn-stack">
+          <button id="btn-replay" class="primary-btn">再来一局 (Space)</button>
+          <a href="../../index.html" class="secondary-btn">返回游戏大厅</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="audio.js?v=1"></script>
+  <script src="game.js?v=1"></script>
+</body>
+</html>
