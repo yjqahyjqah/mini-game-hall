@@ -1,0 +1,135 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>水果忍者 · Fruit Ninja Dojo</title>
+  <link rel="stylesheet" href="style.css?v=3" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Top HUD -->
+    <header id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="score-block">
+          <span class="score-icon">🍉</span>
+          <span id="score-value">0</span>
+        </div>
+        <div class="best-block">最高 <span id="best-value">0</span></div>
+        <div id="mode-badge" class="mode-badge">经典模式</div>
+      </div>
+
+      <div class="hud-center">
+        <div id="timer-display" class="timer-display hidden">01:30</div>
+        <div id="buff-banner" class="buff-banner hidden">⚡ 双倍得分中</div>
+      </div>
+
+      <div class="hud-right">
+        <div id="lives-display" class="lives-display" aria-label="剩余机会">
+          <span class="life-mark" data-idx="0">✕</span>
+          <span class="life-mark" data-idx="1">✕</span>
+          <span class="life-mark" data-idx="2">✕</span>
+        </div>
+        <div class="hud-actions">
+          <button id="btn-fullscreen" class="icon-btn" title="全屏切换 (F)">⛶</button>
+          <button id="btn-mute" class="icon-btn" title="音效开关 (M)">🔊</button>
+          <button id="btn-pause" class="icon-btn" title="暂停 (Space)">⏸</button>
+          <button id="btn-home" class="icon-btn" title="返回主菜单">🏠</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Start / Menu Overlay -->
+    <section id="menu-overlay" class="overlay">
+      <a href="../../index.html" class="menu-hall-btn" title="返回游戏大厅">← 游戏大厅</a><button id="btn-menu-fullscreen" class="menu-fs-btn" title="全屏切换 (F)">⛶ 全屏模式</button>
+      <div class="dojo-card">
+        <div class="title-wrap">
+          <span class="title-tag">DOJO EDITION</span>
+          <h1>水果忍者</h1>
+          <p class="subtitle">按住鼠标左键或手指滑动屏幕，一刀切开飞舞的水果！</p>
+        </div>
+
+        <div class="mode-grid">
+          <button class="mode-card classic" data-mode="classic">
+            <div class="mode-emoji">🍉</div>
+            <div class="mode-name">经典模式</div>
+            <div class="mode-desc">3 次漏切机会 · 切到炸弹立即结束</div>
+            <div class="mode-best">最高分：<span id="menu-best-classic">0</span></div>
+          </button>
+
+          <button class="mode-card zen" data-mode="zen">
+            <div class="mode-emoji">🎋</div>
+            <div class="mode-name">禅模式</div>
+            <div class="mode-desc">90 秒限时 · 无炸弹 · 尽情刷连斩</div>
+            <div class="mode-best">最高分：<span id="menu-best-zen">0</span></div>
+          </button>
+
+          <button class="mode-card arcade" data-mode="arcade">
+            <div class="mode-emoji">⚡</div>
+            <div class="mode-name">狂暴模式</div>
+            <div class="mode-desc">60 秒高能 · 特殊双倍/减速果 · 炸弹扣 10 分</div>
+            <div class="mode-best">最高分：<span id="menu-best-arcade">0</span></div>
+          </button>
+        </div>
+
+        <div class="tips-bar">
+          <span>💡 一刀连切 3 个以上触发 <strong>连斩加分</strong></span>
+          <span>🌟 黄金杨桃可获得 <strong>+5 分</strong></span>
+          <span>⌨️ <code>F</code> 全屏 · <code>Space</code> 暂停 · <code>M</code> 静音</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pause Overlay -->
+    <section id="pause-overlay" class="overlay hidden">
+      <div class="modal-card">
+        <h2>道场休整中</h2>
+        <p class="modal-sub">随时继续你的切果连斩</p>
+        <div class="modal-actions">
+          <button id="btn-resume" class="primary-btn">继续游戏</button>
+          <button id="btn-pause-restart" class="secondary-btn">重新开始</button>
+          <button id="btn-pause-menu" class="ghost-btn">返回主菜单</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Over Overlay -->
+    <section id="gameover-overlay" class="overlay hidden">
+      <div class="modal-card gameover-card">
+        <div id="gameover-badge" class="gameover-badge">挑战结束</div>
+        <h2 id="gameover-title">游戏结束</h2>
+        <p id="gameover-reason" class="modal-sub">炸弹引爆了道场！</p>
+
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-label">本局得分</span>
+            <strong id="stat-score" class="stat-val accent">0</strong>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">历史最高</span>
+            <strong id="stat-best" class="stat-val">0</strong>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">切开水果</span>
+            <strong id="stat-sliced" class="stat-val">0</strong>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">最高连斩</span>
+            <strong id="stat-combo" class="stat-val">0</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-replay" class="primary-btn">再来一局</button>
+          <button id="btn-over-menu" class="secondary-btn">切换模式</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="audio.js?v=3"></script>
+  <script src="game.js?v=3"></script>
+</body>
+</html>
