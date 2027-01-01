@@ -81,7 +81,7 @@
     });
   }
 
-  fetch("games.json?v=1")
+  fetch("games.json?v=2")
     .then((r) => r.json())
     .then((data) => {
       allGames = Array.isArray(data) ? data : [];
