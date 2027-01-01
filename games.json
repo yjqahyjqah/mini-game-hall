@@ -40,5 +40,19 @@
     "bestKey": "",
     "accent": "#eab308",
     "addedAt": "2027-01-01"
+  },
+  {
+    "id": "space-bee",
+    "number": "04",
+    "title": "经典小蜜蜂",
+    "subtitle": "Galaga Arcade 1P/2P",
+    "emoji": "🐝",
+    "category": "动作",
+    "tags": ["单人/双人", "俯冲蜂群", "街机射击"],
+    "desc": "复古街机小蜜蜂射击！支持单人闯关与双人同屏合作（键盘双人/手机左右双指），含三连散射、护盾、清屏炸弹与蜂王BOSS战。",
+    "path": "games/space-bee/index.html",
+    "bestKey": "space_bee_best",
+    "accent": "#fb923c",
+    "addedAt": "2027-01-01"
   }
 ]
