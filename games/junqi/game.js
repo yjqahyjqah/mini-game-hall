@@ -518,6 +518,12 @@
     }
     render();
     const isMe = winner === state.mySide;
+    window.GameHallScores?.record({
+      gameId: "junqi",
+      gameTitle: "🎖️ 经典军棋",
+      score: isMe ? 100 : 0,
+      detail: `${state.mode === "ai" ? "人机对战" : "网络联机"} · ${isMe ? "胜利" : "战败"}`,
+    });
     overBadge.textContent = isMe ? "🏆 胜利" : "⚔️ 战败";
     overTitle.textContent = winner === "red" ? "红方获胜！" : "蓝方获胜！";
     overReason.textContent = reason;
