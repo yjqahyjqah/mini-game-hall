@@ -227,6 +227,12 @@
       state.phase = "gameover";
       const winner = alive[0] || p;
       audio.playWin();
+      window.GameHallScores?.record({
+        gameId: "monopoly",
+        gameTitle: "🎲 经典大富翁",
+        score: winner.cash,
+        detail: `${winner.name} 获胜 · 共 ${state.round} 回合`,
+      });
       overTitle.textContent = `🏆 ${winner.name} 成为超级大富翁！`;
       overSub.textContent = `最终现金 $${winner.cash} · 共历经 ${state.round} 回合`;
       overOverlay.classList.remove("hidden");
