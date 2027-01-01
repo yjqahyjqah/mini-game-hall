@@ -82,5 +82,33 @@
     "bestKey": "tank1990_best",
     "accent": "#facc15",
     "addedAt": "2027-01-01"
+  },
+  {
+    "id": "monopoly",
+    "number": "07",
+    "title": "经典大富翁",
+    "subtitle": "Classic Monopoly 1-4P",
+    "emoji": "🎲",
+    "category": "棋牌",
+    "tags": ["1-4人", "AI自动玩", "买地盖楼"],
+    "desc": "24格环城大富翁！支持1~4位真人或AI电脑自由组合，买地建酒店收过路费、机会/命运随机卡、同色垄断翻倍收租！",
+    "path": "games/monopoly/index.html",
+    "bestKey": "",
+    "accent": "#22c55e",
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": "blackjack",
+    "number": "08",
+    "title": "经典 21 点",
+    "subtitle": "Blackjack 21 · 1-4P",
+    "emoji": "🃏",
+    "category": "棋牌",
+    "tags": ["1-4人", "AI同桌", "纸牌博弈"],
+    "desc": "经典赌场 21 点！支持1~4人自由配置真人或AI电脑同桌对战庄家，支持要牌/停牌/双倍下注、黑杰克1.5倍赔付与破产免费补筹码。",
+    "path": "games/blackjack/index.html",
+    "bestKey": "",
+    "accent": "#10b981",
+    "addedAt": "2027-01-01"
   }
 ]
