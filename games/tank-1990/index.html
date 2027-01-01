@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>1990 坦克大战 · Battle City (单人 & 双人)</title>
+  <link rel="stylesheet" href="style.css?v=1" />
+</head>
+<body>
+  <div id="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="bar-left">
+        <a href="../../index.html" class="nav-btn">← 大厅</a>
+        <span class="game-title">🪖 1990 坦克大战</span>
+        <span id="stage-pill" class="pill">STAGE 1</span>
+      </div>
+      <div class="bar-center">
+        <span class="hud-stat p1-c">1P: <strong id="p1-lives">5</strong>命 · <strong id="p1-score">0</strong>分</span>
+        <span id="p2-stat" class="hud-stat p2-c hidden">2P: <strong id="p2-lives">5</strong>命 · <strong id="p2-score">0</strong>分</span>
+        <span class="hud-stat enemy-c">敌军剩余: <strong id="enemy-left">12</strong></span>
+      </div>
+      <div class="bar-right">
+        <button id="btn-mute" class="icon-btn" title="音效开关 (M)">🔊</button>
+        <button id="btn-fs" class="icon-btn" title="全屏切换 (F)">⛶</button>
+        <button id="btn-pause" class="icon-btn" title="暂停 (P)">⏸</button>
+      </div>
+    </header>
+
+    <!-- Battlefield -->
+    <main class="stage-area">
+      <div class="canvas-wrap">
+        <canvas id="game-canvas"></canvas>
+      </div>
+    </main>
+
+    <!-- Mobile Touch Pad -->
+    <div id="touch-pad" class="touch-pad hidden">
+      <div class="dpad">
+        <button class="d-btn up" data-dir="up">▲</button>
+        <div class="d-mid">
+          <button class="d-btn left" data-dir="left">◀</button>
+          <button class="d-btn right" data-dir="right">▶</button>
+        </div>
+        <button class="d-btn down" data-dir="down">▼</button>
+      </div>
+      <button id="touch-fire" class="fire-btn">🔥 开炮</button>
+    </div>
+
+    <!-- Start Menu -->
+    <section id="menu-overlay" class="overlay">
+      <div class="retro-card">
+        <span class="badge">GAME #06 · 1990 BATTLE CITY</span>
+        <h1>🪖 1990 坦克大战</h1>
+        <p class="sub">经典红白机像素风 · 守护老鹰基地 · 每关 5 条命！</p>
+
+        <div class="mode-row">
+          <button id="btn-1p" class="mode-btn p1">
+            <span class="m-icon">🟨</span>
+            <strong>单人闯关 (1P)</strong>
+            <span>WASD / 方向键移动 · Space/J 开炮</span>
+          </button>
+          <button id="btn-2p" class="mode-btn p2">
+            <span class="m-icon">🟨🟩</span>
+            <strong>双人合作 (2P)</strong>
+            <span>1P: WASD+Space · 2P: 方向键+Enter</span>
+          </button>
+        </div>
+
+        <div class="legend-row">
+          <span>⭐ 火力升级(3星破钢)</span>
+          <span>🛡️ 无敌护盾</span>
+          <span>⏱️ 敌军定身</span>
+          <span>💣 全屏清敌</span>
+          <span>🧱 钢墙护家</span>
+        </div>
+
+        <div class="best-pill">🏆 历史最高分：<span id="menu-best">0</span></div>
+      </div>
+    </section>
+
+    <!-- Pause Overlay -->
+    <section id="pause-overlay" class="overlay hidden">
+      <div class="retro-card small">
+        <h2>战斗暂停</h2>
+        <p class="sub">随时继续守护基地</p>
+        <div class="btn-stack">
+          <button id="btn-resume" class="primary-btn">继续游戏</button>
+          <button id="btn-pause-restart" class="secondary-btn">重开本局</button>
+          <button id="btn-pause-menu" class="ghost-btn">返回模式选择</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Over Overlay -->
+    <section id="over-overlay" class="overlay hidden">
+      <div class="retro-card small">
+        <span id="over-badge" class="badge danger">GAME OVER</span>
+        <h2 id="over-title">基地被毁！</h2>
+        <p id="over-sub" class="sub">敌方坦克攻破了老鹰防线</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span>总得分</span>
+            <strong id="over-score" class="accent">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>历史最高</span>
+            <strong id="over-best">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>到达关卡</span>
+            <strong id="over-stage">1</strong>
+          </div>
+          <div class="stat-box">
+            <span>击毁敌坦</span>
+            <strong id="over-kills">0</strong>
+          </div>
+        </div>
+
+        <div class="btn-stack">
+          <button id="btn-replay" class="primary-btn">再来一局</button>
+          <button id="btn-over-menu" class="secondary-btn">切换单/双人</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="audio.js?v=1"></script>
+  <script src="game.js?v=1"></script>
+</body>
+</html>
