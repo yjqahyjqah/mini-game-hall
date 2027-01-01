@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>1990 坦克大战 · Battle City (单人 & 双人)</title>
-  <link rel="stylesheet" href="style.css?v=1" />
+  <title>1990 坦克大战 · Battle City (单人 & 双人联网)</title>
+  <link rel="stylesheet" href="style.css?v=2" />
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
 </head>
 <body>
   <div id="app-shell">
@@ -34,7 +35,7 @@
       </div>
     </main>
 
-    <!-- Mobile Touch Pad -->
+    <!-- Mobile Touch Pad (works for both 1P and Online 2P!) -->
     <div id="touch-pad" class="touch-pad hidden">
       <div class="dpad">
         <button class="d-btn up" data-dir="up">▲</button>
@@ -58,13 +59,28 @@
           <button id="btn-1p" class="mode-btn p1">
             <span class="m-icon">🟨</span>
             <strong>单人闯关 (1P)</strong>
-            <span>WASD / 方向键移动 · Space/J 开炮</span>
+            <span>单机随时开玩 · WASD/方向键/触控</span>
           </button>
-          <button id="btn-2p" class="mode-btn p2">
-            <span class="m-icon">🟨🟩</span>
-            <strong>双人合作 (2P)</strong>
-            <span>1P: WASD+Space · 2P: 方向键+Enter</span>
+          <button id="btn-online" class="mode-btn p2">
+            <span class="m-icon">🌐</span>
+            <strong>双人联网合作 (2P)</strong>
+            <span>两台手机/电脑跨设备联机 · 4位房号</span>
           </button>
+        </div>
+
+        <!-- Online Co-op Lobby -->
+        <div id="online-box" class="online-box hidden">
+          <button id="btn-create-room" class="primary-btn">创建联机房间（我当 1P 金黄坦克）</button>
+          <div id="room-created" class="room-info hidden">
+            <p>房间号：<strong id="room-code-display">----</strong></p>
+            <button id="btn-copy-link" class="secondary-btn" style="margin-top:6px;">📋 复制邀请链接发给好友</button>
+            <p id="online-status" class="hint-text">正在连接联机大厅...</p>
+          </div>
+          <div class="join-row">
+            <input id="input-room-code" type="text" maxlength="6" placeholder="输入4位房间号加入(2P)" />
+            <button id="btn-join-room" class="secondary-btn">加入房间</button>
+          </div>
+          <p id="join-status" class="hint-text"></p>
         </div>
 
         <div class="legend-row">
@@ -120,13 +136,13 @@
 
         <div class="btn-stack">
           <button id="btn-replay" class="primary-btn">再来一局</button>
-          <button id="btn-over-menu" class="secondary-btn">切换单/双人</button>
+          <button id="btn-over-menu" class="secondary-btn">返回模式选择</button>
         </div>
       </div>
     </section>
   </div>
 
-  <script src="audio.js?v=1"></script>
-  <script src="game.js?v=1"></script>
+  <script src="audio.js?v=2"></script>
+  <script src="game.js?v=2"></script>
 </body>
 </html>
