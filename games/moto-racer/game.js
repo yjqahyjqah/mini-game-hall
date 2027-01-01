@@ -348,6 +348,12 @@
     const prev = getBest(state.season.id);
     const isRec = total > prev && total > 0;
     if (isRec) setBest(state.season.id, total);
+    window.GameHallScores?.record({
+      gameId: "moto-racer",
+      gameTitle: "🏍️ 四季狂飙摩托",
+      score: total,
+      detail: `${state.season.label} · ${won ? "完赛" : `${Math.floor(state.dist)}m`} · 超车 ${state.nearMisses}`,
+    });
     const best = Math.max(prev, total);
     refreshMenuBests();
 
