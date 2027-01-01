@@ -339,6 +339,12 @@
     if (isNewRecord) {
       setBest(state.mode, state.score);
     }
+    window.GameHallScores?.record({
+      gameId: "fruit-ninja",
+      gameTitle: "🍉 水果忍者",
+      score: state.score,
+      detail: `${MODE_META[state.mode].label} · 切果 ${state.slicedCount} · 最高连斩 ${state.maxCombo}`,
+    });
     const finalBest = Math.max(prevBest, state.score);
 
     gameoverBadgeEl.textContent = isNewRecord ? "🏆 新纪录诞生！" : "挑战结束";
