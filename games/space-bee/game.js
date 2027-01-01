@@ -330,6 +330,12 @@
     const prev = getBest();
     const isRec = total > prev && total > 0;
     if (isRec) setBest(total);
+    window.GameHallScores?.record({
+      gameId: "space-bee",
+      gameTitle: "🐝 经典小蜜蜂",
+      score: total,
+      detail: `${state.mode === 2 ? "双人合作" : "单人闯关"} · WAVE ${state.wave} · 击落 ${state.kills}`,
+    });
     const best = Math.max(prev, total);
 
     overBadgeEl.textContent = isRec ? "🏆 新纪录！" : "任务结束";
