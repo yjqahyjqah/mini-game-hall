@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>经典大富翁 · Monopoly (1-4人 & AI)</title>
+  <link rel="stylesheet" href="style.css?v=1" />
+</head>
+<body>
+  <div id="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="bar-left">
+        <a href="../../index.html" class="nav-btn">← 大厅</a>
+        <span class="game-title">🎲 经典大富翁</span>
+        <span id="round-pill" class="pill">第 1 回合</span>
+      </div>
+      <div class="bar-center">
+        <span id="turn-pill" class="turn-pill">准备开局</span>
+      </div>
+      <div class="bar-right">
+        <button id="btn-speed" class="nav-btn" title="切换AI速度">AI: 正常</button>
+        <button id="btn-mute" class="icon-btn" title="音效开关">🔊</button>
+        <button id="btn-fs" class="icon-btn" title="全屏切换">⛶</button>
+        <button id="btn-menu" class="nav-btn">重开</button>
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <main class="main-area">
+      <!-- 7x7 Loop Board (24 perimeter tiles + center console) -->
+      <div id="board" class="board"></div>
+
+      <!-- Side Players & Log -->
+      <aside class="side-panel">
+        <div id="players-list" class="players-list"></div>
+        <div class="log-card">
+          <div class="log-title">📰 地产播报</div>
+          <div id="event-log" class="event-log"></div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Start / Setup Overlay -->
+    <section id="menu-overlay" class="overlay">
+      <div class="modal-card">
+        <span class="badge">GAME #07 · CLASSIC MONOPOLY</span>
+        <h1>🎲 经典大富翁</h1>
+        <p class="sub">买地盖楼收过路费 · 支持 1~4 人同屏或单人挑战 AI 电脑！</p>
+
+        <div class="seat-config">
+          <div class="seat-row" data-seat="0">
+            <span class="seat-dot" style="background:#ef4444">红</span>
+            <span class="seat-name">玩家 1</span>
+            <select class="seat-select">
+              <option value="human" selected>👤 真人</option>
+              <option value="ai">🤖 AI 电脑</option>
+            </select>
+          </div>
+          <div class="seat-row" data-seat="1">
+            <span class="seat-dot" style="background:#3b82f6">蓝</span>
+            <span class="seat-name">玩家 2</span>
+            <select class="seat-select">
+              <option value="ai" selected>🤖 AI 电脑</option>
+              <option value="human">👤 真人</option>
+            </select>
+          </div>
+          <div class="seat-row" data-seat="2">
+            <span class="seat-dot" style="background:#22c55e">绿</span>
+            <span class="seat-name">玩家 3</span>
+            <select class="seat-select">
+              <option value="ai" selected>🤖 AI 电脑</option>
+              <option value="human">👤 真人</option>
+              <option value="off">⛔ 关闭</option>
+            </select>
+          </div>
+          <div class="seat-row" data-seat="3">
+            <span class="seat-dot" style="background:#f59e0b">黄</span>
+            <span class="seat-name">玩家 4</span>
+            <select class="seat-select">
+              <option value="ai" selected>🤖 AI 电脑</option>
+              <option value="human">👤 真人</option>
+              <option value="off">⛔ 关闭</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="btn-start" class="primary-btn">🎲 开始大富翁之旅</button>
+      </div>
+    </section>
+
+    <!-- Action Prompt Modal (Buy / Upgrade) -->
+    <section id="action-overlay" class="overlay hidden">
+      <div class="modal-card small">
+        <span id="act-badge" class="badge">地产交易</span>
+        <h2 id="act-title">购买地块</h2>
+        <p id="act-desc" class="sub"></p>
+        <div class="act-btns">
+          <button id="btn-act-yes" class="primary-btn">确认购买</button>
+          <button id="btn-act-no" class="secondary-btn">放弃</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Over Overlay -->
+    <section id="over-overlay" class="overlay hidden">
+      <div class="modal-card small">
+        <span class="badge">🏆 最终胜出</span>
+        <h2 id="over-title">玩家 1 成为超级大富翁！</h2>
+        <p id="over-sub" class="sub"></p>
+        <button id="btn-replay" class="primary-btn" style="margin-top:16px;">再来一局</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="audio.js?v=1"></script>
+  <script src="game.js?v=1"></script>
+</body>
+</html>
