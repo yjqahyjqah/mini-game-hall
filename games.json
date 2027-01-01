@@ -1,0 +1,30 @@
+[
+  {
+    "id": "fruit-ninja",
+    "number": "01",
+    "title": "水果忍者",
+    "subtitle": "Fruit Ninja Dojo",
+    "emoji": "🍉",
+    "category": "动作",
+    "tags": ["滑动切果", "连斩", "三种模式"],
+    "desc": "滑动屏幕一刀切开飞舞的水果，避开炸弹，触发连斩与黄金杨桃特效！",
+    "path": "games/fruit-ninja/index.html",
+    "bestKey": "fn_best_classic",
+    "accent": "#f59e0b",
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": "one-finger-jump",
+    "number": "02",
+    "title": "一指跳跃",
+    "subtitle": "Neon One-Finger Jump",
+    "emoji": "⚡",
+    "category": "休闲",
+    "tags": ["单指操作", "二段跳", "无尽闯关"],
+    "desc": "一根手指点按即可跳跃/二段跳，踩上弹跳板、收集星芒、冲刺霓虹天际线！",
+    "path": "games/one-finger-jump/index.html",
+    "bestKey": "ofj_best_score",
+    "accent": "#38bdf8",
+    "addedAt": "2027-01-01"
+  }
+]
