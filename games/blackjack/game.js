@@ -347,6 +347,15 @@
     }
 
     if (anyWin) audio.playWin();
+    const lead = state.players.find((pl) => !pl.isAI) || state.players[0];
+    if (lead) {
+      window.GameHallScores?.record({
+        gameId: "blackjack",
+        gameTitle: "🃏 经典 21 点",
+        score: lead.chips,
+        detail: `第 ${state.round} 局 · ${lead.resText || "结算"}`,
+      });
+    }
     state.phase = "settled";
     statusBanner.textContent = dVal > 21 ? `庄家爆牌 (${dVal}点) · 本局结算完成` : `庄家 ${dVal} 点 · 本局结算完成`;
     render();
