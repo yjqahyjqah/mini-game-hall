@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>每日小游戏大厅 · Mini Game Hall</title>
-  <link rel="stylesheet" href="style.css?v=1" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
   <div class="hall-bg"></div>
@@ -14,11 +14,17 @@
       <div class="brand">
         <span class="brand-badge">ARCADE HUB</span>
         <h1>🎮 每日小游戏大厅</h1>
-        <p class="brand-sub">手机 & 电脑打开即玩 · 持续每日上新</p>
+        <p class="brand-sub">手机 & 电脑打开即玩 · 自动记录玩家 ID 与得分历史</p>
       </div>
       <div class="header-stats">
+        <button id="btn-player-id" class="player-pill" title="点击修改玩家 ID">
+          👤 <strong id="player-id-label">玩家</strong> ✏️
+        </button>
+        <button id="btn-history" class="history-btn" title="查看所有游戏得分历史">
+          🏆 得分历史 (<span id="history-count">0</span>)
+        </button>
         <div class="pill-stat">
-          <span class="pill-label">已收录游戏</span>
+          <span class="pill-label">游戏数</span>
           <strong id="game-count">0</strong>
         </div>
         <button id="btn-hall-fs" class="fs-btn" title="全屏浏览">⛶ 全屏</button>
@@ -36,10 +42,41 @@
     <main id="game-grid" class="game-grid" aria-live="polite"></main>
 
     <footer class="hall-footer">
-      <span>💡 提示：收藏本页面链接，以后新增的小游戏都会直接出现在这里</span>
+      <span>💡 提示：收藏本页面链接，以后新增的小游戏都会直接出现在这里，得分与玩家 ID 自动保存</span>
     </footer>
   </div>
 
-  <script src="hall.js?v=6"></script>
+  <!-- Player ID Modal -->
+  <div id="player-modal" class="hall-modal hidden">
+    <div class="hall-modal-card small">
+      <h2>👤 设置玩家 ID</h2>
+      <p class="modal-sub">游玩各款游戏时会自动记录你的玩家 ID 与得分历史</p>
+      <input id="input-player-id" class="id-input" type="text" maxlength="20" placeholder="输入你的昵称或 ID" />
+      <div class="modal-btns">
+        <button id="btn-save-id" class="primary-btn">保存 ID</button>
+        <button id="btn-close-id" class="secondary-btn">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Score History Modal -->
+  <div id="history-modal" class="hall-modal hidden">
+    <div class="hall-modal-card">
+      <div class="modal-head">
+        <h2>🏆 得分历史记录</h2>
+        <button id="btn-close-history" class="close-x">✕</button>
+      </div>
+      <div class="history-toolbar">
+        <select id="history-filter" class="history-select">
+          <option value="">全部游戏</option>
+        </select>
+        <button id="btn-clear-history" class="danger-btn">清空记录</button>
+      </div>
+      <div id="history-list" class="history-list"></div>
+    </div>
+  </div>
+
+  <script src="shared/scores.js?v=1"></script>
+  <script src="hall.js?v=7"></script>
 </body>
 </html>
