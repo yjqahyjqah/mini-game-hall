@@ -170,7 +170,29 @@
   function setBaseWalls(tileVal) {
     const coords = [[11, 5], [11, 6], [11, 7], [12, 5], [12, 7]];
     for (const [r, c] of coords) {
-      if (state.map[r][c] !== 5 && state.map[r][c] !== 6) state.map[r][c] = tileVal;
+      if (state.map[r][c] === 5 || state.map[r][c] === 6) continue;
+      state.map[r][c] = tileVal;
+      // Push any tank overlapping this rebuilt wall tile out to a safe adjacent spot
+      const tileBox = { x: c * TILE, y: r * TILE, size: TILE };
+      for (const t of [...state.players, ...state.enemies]) {
+        if (!t.alive || !rectsOverlap(t, tileBox)) continue;
+        const escapes = [
+          [10, c],
+          [12, c <= 6 ? 4 : 8],
+          [11, c <= 6 ? 4 : 8],
+          [10, 4],
+          [10, 8],
+        ];
+        for (const [er, ec] of escapes) {
+          const ex = ec * TILE + 2;
+          const ey = er * TILE + 2;
+          if (!rectHitsMap(ex, ey, t.size)) {
+            t.x = ex;
+            t.y = ey;
+            break;
+          }
+        }
+      }
     }
   }
 
@@ -383,7 +405,16 @@
       if (Math.abs(nx - snapX) < 6) ax = snapX;
     }
 
-    if (rectHitsMap(ax, ay, tank.size)) return false;
+    const currentlyStuck = rectHitsMap(tank.x, tank.y, tank.size);
+    if (rectHitsMap(ax, ay, tank.size)) {
+      if (!currentlyStuck) return false;
+      // Safety net: if somehow already overlapping a wall, allow moving toward open center
+      const curDist = Math.hypot(tank.x - BOARD * 0.5, tank.y - BOARD * 0.5);
+      const newDist = Math.hypot(ax - BOARD * 0.5, ay - BOARD * 0.5);
+      if (newDist > curDist && (ax < 0 || ay < 0 || ax + tank.size > BOARD || ay + tank.size > BOARD)) {
+        return false;
+      }
+    }
     const probe = { x: ax, y: ay, size: tank.size };
     for (const o of [...state.players, ...state.enemies]) {
       if (o === tank || !o.alive) continue;
