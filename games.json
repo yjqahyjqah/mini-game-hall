@@ -68,5 +68,19 @@
     "bestKey": "moto_best_spring",
     "accent": "#f472b6",
     "addedAt": "2027-01-01"
+  },
+  {
+    "id": "tank-1990",
+    "number": "06",
+    "title": "1990 坦克大战",
+    "subtitle": "Battle City 1P/2P",
+    "emoji": "🪖",
+    "category": "动作",
+    "tags": ["单人/双人", "每关5条命", "红白机经典"],
+    "desc": "原汁原味 1990 坦克大战！守护老鹰基地、每关5条命、支持单人/双人合作，含砖墙/钢板/草丛/河流与星星/护盾/定身/手雷/铁锹经典道具。",
+    "path": "games/tank-1990/index.html",
+    "bestKey": "tank1990_best",
+    "accent": "#facc15",
+    "addedAt": "2027-01-01"
   }
 ]
