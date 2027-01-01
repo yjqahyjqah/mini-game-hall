@@ -318,6 +318,12 @@
     const total = totalScore();
     const prev = getBest();
     if (total > prev && total > 0) setBest(total);
+    window.GameHallScores?.record({
+      gameId: "tank-1990",
+      gameTitle: "🪖 1990 坦克大战",
+      score: total,
+      detail: `${state.mode === "solo" ? "单人" : "联网双人"} · STAGE ${state.stage} · 击毁 ${state.kills}`,
+    });
     const best = Math.max(prev, total);
     menuBestEl.textContent = best;
 
