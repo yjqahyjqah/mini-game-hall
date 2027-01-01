@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>四季狂飙 · 摩托街景赛车</title>
+  <link rel="stylesheet" href="style.css?v=1" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- HUD -->
+    <header id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="speed-box">
+          <strong id="speed-val">0</strong>
+          <span>km/h</span>
+        </div>
+        <div class="meta-line">
+          <span id="track-pill" class="track-pill">🌸 春 · 樱花大道</span>
+          <span>得分 <strong id="score-val">0</strong></span>
+        </div>
+        <div class="nitro-bar" title="擦肩超车或吃氮气瓶充能">
+          <div id="nitro-fill" class="nitro-fill"></div>
+          <span id="nitro-text" class="nitro-text">🔥 NITRO 0%</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="progress-wrap">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <div class="race-meta">
+          <span id="dist-val">0 / 3000m</span>
+          <span id="time-val" class="time-val">⏱️ 45.0s</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button id="btn-fs" class="icon-btn" title="全屏切换 (F)">⛶</button>
+        <button id="btn-mute" class="icon-btn" title="音效开关 (M)">🔊</button>
+        <button id="btn-pause" class="icon-btn" title="暂停 (P)">⏸</button>
+        <a href="../../index.html" class="icon-btn" title="返回游戏大厅">🎮</a>
+      </div>
+    </header>
+
+    <!-- Mobile Touch Controls -->
+    <div id="touch-controls" class="touch-controls hidden">
+      <div class="steer-group">
+        <button id="touch-left" class="touch-btn">◀</button>
+        <button id="touch-right" class="touch-btn">▶</button>
+      </div>
+      <div class="action-group">
+        <button id="touch-brake" class="touch-btn brake-btn">刹车</button>
+        <button id="touch-nitro" class="touch-btn nitro-btn">🔥 氮气</button>
+      </div>
+    </div>
+
+    <!-- Start / Season Track Select Overlay -->
+    <section id="menu-overlay" class="overlay">
+      <a href="../../index.html" class="corner-btn left-btn">← 游戏大厅</a>
+      <button id="btn-menu-fs" class="corner-btn right-btn">⛶ 全屏模式</button>
+
+      <div class="race-card">
+        <span class="badge">GAME #05 · FOUR SEASONS MOTO</span>
+        <h1>🏍️ 四季狂飙</h1>
+        <p class="sub">选择春夏秋冬四条街景赛道 · 自动油门轻松压弯 · 擦肩超车充氮气！</p>
+
+        <div class="season-grid">
+          <button class="season-btn spring" data-season="spring">
+            <span class="s-icon">🌸</span>
+            <strong>春 · 樱花大道</strong>
+            <span class="s-desc">落樱缤纷 · 温和弯道</span>
+            <span class="s-best">最高：<em id="best-spring">0</em></span>
+          </button>
+
+          <button class="season-btn summer" data-season="summer">
+            <span class="s-icon">☀️</span>
+            <strong>夏 · 椰风海滨</strong>
+            <span class="s-desc">碧海棕榈 · 高速直道</span>
+            <span class="s-best">最高：<em id="best-summer">0</em></span>
+          </button>
+
+          <button class="season-btn autumn" data-season="autumn">
+            <span class="s-icon">🍁</span>
+            <strong>秋 · 枫林夕照</strong>
+            <span class="s-desc">晚霞红枫 · 连续S弯</span>
+            <span class="s-best">最高：<em id="best-autumn">0</em></span>
+          </button>
+
+          <button class="season-btn winter" data-season="winter">
+            <span class="s-icon">❄️</span>
+            <strong>冬 · 霓虹雪夜</strong>
+            <span class="s-desc">极光飘雪 · 冰面微漂</span>
+            <span class="s-best">最高：<em id="best-winter">0</em></span>
+          </button>
+        </div>
+
+        <div class="tips-row">
+          <span>⌨️ <code>A/D</code> 或 <code>←/→</code> 转向 · <code>Space</code> 氮气 · <code>S/↓</code> 刹车</span>
+          <span>📱 手机直接按底部方向键 & 氮气键</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pause Overlay -->
+    <section id="pause-overlay" class="overlay hidden">
+      <div class="race-card small">
+        <h2>赛道暂停</h2>
+        <p class="sub">引擎怠速待命中</p>
+        <div class="btn-stack">
+          <button id="btn-resume" class="primary-btn">继续狂飙</button>
+          <button id="btn-pause-restart" class="secondary-btn">重跑本赛道</button>
+          <button id="btn-pause-menu" class="ghost-btn">切换季节赛道</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Result / Game Over Overlay -->
+    <section id="over-overlay" class="overlay hidden">
+      <div class="race-card small">
+        <span id="over-badge" class="badge">完赛</span>
+        <h2 id="over-title">冲过终点线！</h2>
+        <p id="over-sub" class="sub">春 · 樱花大道</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span>本局得分</span>
+            <strong id="over-score" class="accent">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>赛道最高</span>
+            <strong id="over-best">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>行驶距离</span>
+            <strong id="over-dist">0m</strong>
+          </div>
+          <div class="stat-box">
+            <span>擦肩超车</span>
+            <strong id="over-near">0</strong>
+          </div>
+        </div>
+
+        <div class="btn-stack">
+          <button id="btn-replay" class="primary-btn">再跑一局</button>
+          <button id="btn-over-menu" class="secondary-btn">换一条季节赛道</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="audio.js?v=1"></script>
+  <script src="game.js?v=1"></script>
+</body>
+</html>
