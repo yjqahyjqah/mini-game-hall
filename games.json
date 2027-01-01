@@ -26,5 +26,19 @@
     "bestKey": "ofj_best_score",
     "accent": "#38bdf8",
     "addedAt": "2027-01-01"
+  },
+  {
+    "id": "junqi",
+    "number": "03",
+    "title": "经典军棋",
+    "subtitle": "Luzhanqi · AI & Online",
+    "emoji": "🎖️",
+    "category": "棋牌",
+    "tags": ["人机对战", "网络联机", "一键布局"],
+    "desc": "经典陆战棋 25 子标准规则，支持暗棋/明棋、4套一键布阵、智能AI与好友4位房号联机对战！",
+    "path": "games/junqi/index.html",
+    "bestKey": "",
+    "accent": "#eab308",
+    "addedAt": "2027-01-01"
   }
 ]
