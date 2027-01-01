@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>经典小蜜蜂 · Galaga Arcade (单人 & 双人)</title>
+  <link rel="stylesheet" href="style.css?v=1" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Top HUD -->
+    <header id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="p-hud p1">
+          <span class="p-tag">1P</span>
+          <strong id="p1-score">0</strong>
+          <span id="p1-lives" class="hearts">❤️❤️❤️</span>
+        </div>
+        <div id="p2-hud" class="p-hud p2 hidden">
+          <span class="p-tag">2P</span>
+          <strong id="p2-score">0</strong>
+          <span id="p2-lives" class="hearts">❤️❤️❤️</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div id="wave-badge" class="wave-badge">WAVE 1</div>
+        <div class="best-line">最高 <strong id="best-val">0</strong></div>
+      </div>
+
+      <div class="hud-right">
+        <button id="btn-fs" class="icon-btn" title="全屏切换 (F)">⛶</button>
+        <button id="btn-mute" class="icon-btn" title="音效开关 (M)">🔊</button>
+        <button id="btn-pause" class="icon-btn" title="暂停 (P)">⏸</button>
+        <a href="../../index.html" class="icon-btn" title="返回游戏大厅">🎮</a>
+      </div>
+    </header>
+
+    <!-- Start Menu -->
+    <section id="menu-overlay" class="overlay">
+      <a href="../../index.html" class="corner-btn left-btn">← 游戏大厅</a>
+      <button id="btn-menu-fs" class="corner-btn right-btn">⛶ 全屏模式</button>
+
+      <div class="arcade-card">
+        <span class="badge">GAME #04 · GALAGA ARCADE</span>
+        <h1>🐝 经典小蜜蜂</h1>
+        <p class="sub">击落俯冲蜂群赢双倍高分 · 吃道具三连散射 · 支持双人同屏合作！</p>
+
+        <div class="mode-row">
+          <button id="btn-1p" class="mode-btn p1-btn">
+            <span class="m-icon">🚀</span>
+            <strong>单人闯关 (1P)</strong>
+            <span>A/D 或 方向键 / 单指拖动</span>
+          </button>
+          <button id="btn-2p" class="mode-btn p2-btn">
+            <span class="m-icon">🚀🛸</span>
+            <strong>双人合作 (2P)</strong>
+            <span>1P: A/D · 2P: ←/→ · 手机左右双指</span>
+          </button>
+        </div>
+
+        <div class="power-legend">
+          <span>⚡ 散射升级</span>
+          <span>🛡️ 能量护盾</span>
+          <span>💣 全屏清弹</span>
+          <span>❤️ 生命/复活队友</span>
+        </div>
+
+        <div class="best-pill">🏆 历史最高总分：<span id="menu-best">0</span></div>
+      </div>
+    </section>
+
+    <!-- Pause Overlay -->
+    <section id="pause-overlay" class="overlay hidden">
+      <div class="arcade-card small">
+        <h2>战斗暂停</h2>
+        <p class="sub">蜂群正在星际轨道待命</p>
+        <div class="btn-stack">
+          <button id="btn-resume" class="primary-btn">继续战斗</button>
+          <button id="btn-pause-restart" class="secondary-btn">重新开始</button>
+          <a href="../../index.html" class="ghost-btn">返回游戏大厅</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Over Overlay -->
+    <section id="gameover-overlay" class="overlay hidden">
+      <div class="arcade-card small">
+        <span id="over-badge" class="badge danger">任务结束</span>
+        <h2 id="over-title">战机全部损毁</h2>
+        <p id="over-sub" class="sub">外星蜂群攻破了防线！</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span>总得分</span>
+            <strong id="over-score" class="accent">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>历史最高</span>
+            <strong id="over-best">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>到达波次</span>
+            <strong id="over-wave">1</strong>
+          </div>
+          <div class="stat-box">
+            <span>击落蜜蜂</span>
+            <strong id="over-kills">0</strong>
+          </div>
+        </div>
+
+        <div class="btn-stack">
+          <button id="btn-replay" class="primary-btn">再来一局</button>
+          <button id="btn-over-menu" class="secondary-btn">切换单/双人</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="audio.js?v=1"></script>
+  <script src="game.js?v=1"></script>
+</body>
+</html>
