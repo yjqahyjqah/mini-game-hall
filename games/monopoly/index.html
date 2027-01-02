@@ -2,9 +2,11 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>经典大富翁 · Monopoly (1-4人 & AI)</title>
-  <link rel="stylesheet" href="style.css?v=1" />
+  <title>经典大富翁 · 卷轴大地图版 (1-4人 & AI)</title>
+  <link rel="stylesheet" href="style.css?v=10" />
 </head>
 <body>
   <div id="app-shell">
@@ -28,8 +30,38 @@
 
     <!-- Main Layout -->
     <main class="main-area">
-      <!-- 7x7 Loop Board (24 perimeter tiles + center console) -->
-      <div id="board" class="board"></div>
+      <!-- Scrollable / Pannable Map Viewport -->
+      <section id="map-viewport" class="map-viewport" aria-label="可拖拽卷轴地图">
+        <div id="map-camera" class="map-camera">
+          <div id="board" class="board"></div>
+        </div>
+
+        <!-- Mini-Map Radar (Top Left) -->
+        <div id="minimap" class="minimap" title="点击快速跳转视角">
+          <div id="minimap-grid" class="minimap-grid"></div>
+          <div id="minimap-view" class="minimap-view"></div>
+        </div>
+
+        <!-- Camera Controls (Top Right) -->
+        <div class="cam-controls">
+          <button id="btn-cam-follow" class="cam-btn active" title="自动镜头跟随当前玩家">🎯 跟随</button>
+          <button id="btn-cam-overview" class="cam-btn" title="全览整张地图">🗺️ 全览</button>
+          <button id="btn-zoom-in" class="cam-btn icon" title="放大地图">＋</button>
+          <button id="btn-zoom-out" class="cam-btn icon" title="缩小地图">－</button>
+        </div>
+
+        <!-- Floating Fixed Dice Console (Bottom Center) -->
+        <div class="dice-dock">
+          <div class="dice-box">
+            <div id="die-1" class="die">1</div>
+            <div id="die-2" class="die">6</div>
+          </div>
+          <div class="dock-mid">
+            <div id="hub-msg" class="hub-msg">拖拽地图可自由浏览 · 点击摇骰子出发</div>
+            <button id="btn-roll" class="roll-btn">🎲 摇骰子</button>
+          </div>
+        </div>
+      </section>
 
       <!-- Side Players & Log -->
       <aside class="side-panel">
@@ -44,9 +76,9 @@
     <!-- Start / Setup Overlay -->
     <section id="menu-overlay" class="overlay">
       <div class="modal-card">
-        <span class="badge">GAME #07 · CLASSIC MONOPOLY</span>
+        <span class="badge">GAME #07 · SCROLLABLE MAP EDITION</span>
         <h1>🎲 经典大富翁</h1>
-        <p class="sub">买地盖楼收过路费 · 支持 1~4 人同屏或单人挑战 AI 电脑！</p>
+        <p class="sub">高清卷轴大地图 · 镜头自动跟随走步 · 支持自由拖拽浏览与全览缩放！</p>
 
         <div class="seat-config">
           <div class="seat-row" data-seat="0">
@@ -115,6 +147,6 @@
 
   <script src="../../shared/scores.js?v=1"></script>
   <script src="audio.js?v=1"></script>
-  <script src="game.js?v=9"></script>
+  <script src="game.js?v=10"></script>
 </body>
 </html>
