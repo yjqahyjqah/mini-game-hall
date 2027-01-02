@@ -110,5 +110,19 @@
     "bestKey": "",
     "accent": "#10b981",
     "addedAt": "2027-01-01"
+  },
+  {
+    "id": "brick-breaker",
+    "number": "09",
+    "title": "霓虹打砖块",
+    "subtitle": "Neon Brick Breaker",
+    "emoji": "🧱",
+    "category": "休闲",
+    "tags": ["6大关卡", "多球/激光", "手机电脑通用"],
+    "desc": "经典街机霓虹打砖块！支持鼠标/手指拖动/键盘操控，含多球分裂、宽挡板、穿透火球、激光双炮与连击加分，畅快解压！",
+    "path": "games/brick-breaker/index.html",
+    "bestKey": "brick_breaker_best",
+    "accent": "#38bdf8",
+    "addedAt": "2027-01-02"
   }
 ]
