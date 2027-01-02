@@ -64,7 +64,7 @@
     "category": "竞速",
     "tags": ["春夏秋冬", "伪3D街景", "氮气超车"],
     "desc": "伪3D经典摩托街景竞速！春樱花、夏海滨、秋枫林、冬霓虹雪夜四条不同季节赛道，压弯飘移、擦肩超车充氮气！",
-    "path": "games/moto-racer/index.html",
+    "path": "games/moto-racer/index.html?v=10",
     "bestKey": "moto_best_spring",
     "accent": "#f472b6",
     "addedAt": "2027-01-01"
