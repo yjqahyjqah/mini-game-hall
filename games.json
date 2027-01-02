@@ -92,7 +92,7 @@
     "category": "棋牌",
     "tags": ["1-4人", "AI自动玩", "买地盖楼"],
     "desc": "24格环城大富翁！支持1~4位真人或AI电脑自由组合，买地建酒店收过路费、机会/命运随机卡、同色垄断翻倍收租！",
-    "path": "games/monopoly/index.html",
+    "path": "games/monopoly/index.html?v=10",
     "bestKey": "",
     "accent": "#22c55e",
     "addedAt": "2027-01-01"
