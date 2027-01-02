@@ -163,7 +163,7 @@
     });
   }
 
-  fetch("games.json?v=7")
+  fetch(`games.json?t=${Date.now()}`, { cache: "no-store" })
     .then((r) => r.json())
     .then((data) => {
       allGames = Array.isArray(data) ? data : [];
