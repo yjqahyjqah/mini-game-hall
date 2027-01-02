@@ -819,12 +819,10 @@
       ctx.fill();
     }
 
-    // Pseudo-3D Road Strips
+    // Smooth Eye-Friendly Pseudo-3D Road (zero strobing horizontal stripes!)
     const roadH = H - horizonY;
-    const strips = 68;
+    const strips = 48;
     const curve = roadCurveAt(state.dist);
-    const segLen = 6;
-    const baseSeg = Math.floor(state.dist / segLen);
 
     const project = (zNorm, laneOffset) => {
       // zNorm: 0 (near bottom) -> 1 (horizon)
@@ -837,56 +835,97 @@
       return { x: centerX + laneOffset * halfRoad, y, halfRoad, scale: 0.14 + persp * 1.15 };
     };
 
-    for (let i = strips - 1; i >= 0; i--) {
-      const z1 = i / strips;
-      const z2 = (i + 1) / strips;
-      const p1 = project(z1, 0);
-      const p2 = project(z2, 0);
-      const stripeIdx = Math.floor(baseSeg + z1 * 18);
-      const alt = stripeIdx % 2 === 0;
+    // 1. Continuous smooth ground gradient (no alternating stripes)
+    const groundGrad = ctx.createLinearGradient(0, horizonY, 0, H);
+    groundGrad.addColorStop(0, S.groundB);
+    groundGrad.addColorStop(1, S.groundA);
+    ctx.fillStyle = groundGrad;
+    ctx.fillRect(0, horizonY, W, roadH + 2);
 
-      // Ground strip
-      ctx.fillStyle = alt ? S.groundA : S.groundB;
-      ctx.fillRect(0, p2.y, W, Math.max(1.5, p1.y - p2.y + 1));
-
-      // Rumble strips
-      ctx.fillStyle = alt ? S.rumbleA : S.rumbleB;
-      ctx.beginPath();
-      ctx.moveTo(p2.x - p2.halfRoad * 1.12, p2.y);
-      ctx.lineTo(p2.x + p2.halfRoad * 1.12, p2.y);
-      ctx.lineTo(p1.x + p1.halfRoad * 1.12, p1.y + 1);
-      ctx.lineTo(p1.x - p1.halfRoad * 1.12, p1.y + 1);
-      ctx.closePath();
-      ctx.fill();
-
-      // Asphalt
-      ctx.fillStyle = alt ? S.roadA : S.roadB;
-      ctx.beginPath();
-      ctx.moveTo(p2.x - p2.halfRoad, p2.y);
-      ctx.lineTo(p2.x + p2.halfRoad, p2.y);
-      ctx.lineTo(p1.x + p1.halfRoad, p1.y + 1);
-      ctx.lineTo(p1.x - p1.halfRoad, p1.y + 1);
-      ctx.closePath();
-      ctx.fill();
-
-      // Dashed lane dividers
-      if (alt) {
-        ctx.fillStyle = S.laneColor;
-        [-0.33, 0.33].forEach((ln) => {
-          const lx1 = p1.x + ln * p1.halfRoad;
-          const lx2 = p2.x + ln * p2.halfRoad;
-          const lw1 = Math.max(1.5, p1.halfRoad * 0.025);
-          const lw2 = Math.max(1, p2.halfRoad * 0.025);
-          ctx.beginPath();
-          ctx.moveTo(lx2 - lw2, p2.y);
-          ctx.lineTo(lx2 + lw2, p2.y);
-          ctx.lineTo(lx1 + lw1, p1.y + 1);
-          ctx.lineTo(lx1 - lw1, p1.y + 1);
-          ctx.closePath();
-          ctx.fill();
-        });
-      }
+    // Precompute road spine points from horizon to bottom
+    const pts = [];
+    for (let i = 0; i <= strips; i++) {
+      pts.push(project(i / strips, 0));
     }
+
+    // 2. Smooth continuous road shoulder / curb (solid, non-flashing)
+    ctx.fillStyle = S.rumbleA;
+    ctx.globalAlpha = 0.72;
+    ctx.beginPath();
+    for (let i = strips; i >= 0; i--) {
+      const p = pts[i];
+      if (i === strips) ctx.moveTo(p.x - p.halfRoad * 1.07, p.y);
+      else ctx.lineTo(p.x - p.halfRoad * 1.07, p.y);
+    }
+    for (let i = 0; i <= strips; i++) {
+      const p = pts[i];
+      ctx.lineTo(p.x + p.halfRoad * 1.07, p.y);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.globalAlpha = 1;
+
+    // 3. Smooth continuous asphalt road polygon (single depth gradient, zero banding)
+    const roadGrad = ctx.createLinearGradient(0, horizonY, 0, H);
+    roadGrad.addColorStop(0, S.roadB);
+    roadGrad.addColorStop(1, S.roadA);
+    ctx.fillStyle = roadGrad;
+    ctx.beginPath();
+    for (let i = strips; i >= 0; i--) {
+      const p = pts[i];
+      if (i === strips) ctx.moveTo(p.x - p.halfRoad, p.y);
+      else ctx.lineTo(p.x - p.halfRoad, p.y);
+    }
+    for (let i = 0; i <= strips; i++) {
+      const p = pts[i];
+      ctx.lineTo(p.x + p.halfRoad, p.y);
+    }
+    ctx.closePath();
+    ctx.fill();
+
+    // 4. Crisp solid outer white road edge lines
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+    ctx.lineWidth = 2;
+    [-0.96, 0.96].forEach((edge) => {
+      ctx.beginPath();
+      for (let i = strips; i >= 0; i--) {
+        const p = pts[i];
+        const ex = p.x + edge * p.halfRoad;
+        if (i === strips) ctx.moveTo(ex, p.y);
+        else ctx.lineTo(ex, p.y);
+      }
+      ctx.stroke();
+    });
+
+    // 5. Smoothly gliding dashed lane markers (world-space continuous, zero strobe)
+    const dashSpacing = 28;
+    const dashLen = 11;
+    const firstDash = Math.floor(state.dist / dashSpacing);
+    ctx.fillStyle = S.laneColor;
+    ctx.globalAlpha = 0.65;
+    for (let k = 0; k < 12; k++) {
+      const dNear = (firstDash + k) * dashSpacing - state.dist;
+      const dFar = dNear + dashLen;
+      const zNear = Math.max(0.01, Math.min(0.96, dNear / 320));
+      const zFar = Math.max(0.01, Math.min(0.96, dFar / 320));
+      if (zFar <= zNear + 0.004) continue;
+      const pn = project(zNear, 0);
+      const pf = project(zFar, 0);
+      [-0.33, 0.33].forEach((ln) => {
+        const lx1 = pn.x + ln * pn.halfRoad;
+        const lx2 = pf.x + ln * pf.halfRoad;
+        const lw1 = Math.max(1.5, pn.halfRoad * 0.018);
+        const lw2 = Math.max(1, pf.halfRoad * 0.018);
+        ctx.beginPath();
+        ctx.moveTo(lx2 - lw2, pf.y);
+        ctx.lineTo(lx2 + lw2, pf.y);
+        ctx.lineTo(lx1 + lw1, pn.y);
+        ctx.lineTo(lx1 - lw1, pn.y);
+        ctx.closePath();
+        ctx.fill();
+      });
+    }
+    ctx.globalAlpha = 1;
 
     // Collect depth-sorted objects (scenery + traffic + pickups)
     const drawList = [];
